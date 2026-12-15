@@ -1,6 +1,6 @@
-# Sizing system design based on the geometric coverage of highest density regions
+# A statistical and computational approach to sizing system design through geometric coverage of highest density regions
 
-A statistical and computational framework for sizing system design.
+Integrating statistical modelling of population variability with geometric optimization of prototype placement.
 
 ---
 
