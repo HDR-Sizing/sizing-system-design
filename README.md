@@ -101,8 +101,7 @@ made publicly available upon publication of the associated manuscript.
 
 ## Citation
 
-Bibliographic information and citation instructions will be provided
-upon publication.
+The manuscript associated with this repository is currently under review at *Scientific Reports*.
 
 ---
 
