@@ -55,6 +55,7 @@ assumption.
 <p align="center">
   <em>Left: nonparametrically estimated HDR for a mixture of two
   multivariate Student's t distributions.
+    
   Right: an illustrative sizing system constructed using the proposed
   geometric coverage approach.</em>
 </p>
