@@ -1,33 +1,44 @@
-# Clivus input files
+# Clivus input data
 
-Place the following files in this directory before running the application.
+The only input required for this application is `Clivus_16.csv`, containing the 16 anatomical measurements of 163 adults described in Supplementary Table S2. Place the authorized CSV in this directory.
 
-| File | Contents | Required for |
-| --- | --- | --- |
-| `Clivus.csv` | 163 observed rows, four numeric columns, header, comma separator, decimal point | Sizing, geometry and Student t diagnostics |
-| `Clivus_rsdv.rds` | 100,000 synthetic profiles; four numeric columns in an R data frame | Complete performance figure |
-| `Clivus_synthpop.rds` | 100,000 synthetic profiles; four numeric columns in an R data frame | Complete performance figure |
-| `Clivus_descriptives.csv` | Rounded aggregate statistics for all 16 measurements (Supplementary Table S2) | Supplementary table; supplied separately from individual-level data |
+No precomputed results, synthetic samples, tables or figures are distributed. All are generated locally by running the R scripts in the parent directory.
 
-The first three files must contain exactly the following measurements in the original order:
+## Data format
+
+The CSV must contain 163 rows and the following 16 numeric columns, in this order, with a header, comma separators and decimal points:
 
 ```text
-INTERCLINOID_LENGHT,INTERLACERUM_LENGHT,INTERCONDYLAR_LENGHT,INTRACRANIAL_CLIVUS_LENGHT
+INTERCLINOID_LENGHT
+INTERCLINOID_CURVE
+SELLAR_FLOOR_LENGHT
+SELLAR_FLOOR_CURVE
+INTERLACERUM_LENGHT
+INTERLACERUM_CURVE
+INTERJUGULAR_LENGHT
+INTERJUGULAR_CURVE
+INTERHYPOGLOSSAL_LENGHT
+INTERHYPOGLOSSAL_CURVE
+INTERCONDYLAR_LENGHT
+INTERCONDYLAR_CURVE
+INTRACRANIAL_CLIVUS_LENGHT
+SAGITTAL_UPPER_CLIVUS_CURVE
+SAGITTAL_MIDDLE_CLIVUS_CURVE
+SAGITTAL_LOWER_CLIVUS_CURVE
 ```
 
-The original spelling of the column names is retained. There is no ID column. Retain the original row order and unrounded measurement values. Values are in centimetres, and the analysis multiplies them by 10 to obtain millimetres. The extracted observed CSV has MD5 checksum `4ae9816c894b7473b8c5cda5be5dc3df` (line endings can affect this checksum).
+The original column names, measurement values and row order are retained. No identifiers or other variables are included. Lengths are recorded in centimetres and converted to millimetres by the analysis scripts. Curve measurements retain their original units.
 
-## Preparing the synthetic files
+The MD5 checksum of the original CSV is `896b9c1e5d91856aa6a8928b2f9e0915` (line endings may affect the checksum). Preserve the original row and column order for numerical reproducibility.
 
-The exact original synthetic samples were generated on the complete dataset of 16 measurements. To extract the four sizing measurements without regenerating anything, use `05_Synthetic_Data.R` with `generate <- FALSE` (default). Set `private_dir` to the directory containing the original files:
+## Reproducing the analysis
 
-- `CLIVUS_SYNTHETIC_rsdv.rds`
-- `CLIVUS_SYNTHETIC_synthpop.rds`
+From the parent directory (`Application2_Clivus/`), run the scripts in the sequence described in [the application README](../README.md).
 
-The script retains four columns only, in the original units and row order, without identifiers. RDS preserves numeric precision. Do not copy the original 16-column files into this repository.
+`00_Synthetic_Data.R` calculates the descriptive statistics for Supplementary Table S2 and generates two synthetic samples of 100,000 observations each using `rsdv` and `synthpop`. Both generators use all 16 original measurements. Only the four lengths selected for sizing are retained in the synthetic samples used for performance evaluation.
 
-If those samples are unavailable and you are authorized to access the full workbook `CLIVUS_DATA2.xlsx`, set `generate <- TRUE` and set `private_dir` to the folder containing the workbook. The original synthesis uses 16 variables in a fixed order; generating directly from the four-column CSV would not reproduce the original synthetic samples. Matching package versions and RNG settings are required for exact regeneration. Only the four selected columns of each output are exported, and the descriptive table is recomputed from the complete workbook.
+The generated numerical results and synthetic samples are saved in `results/`; tables and figures are saved in `figures/`, both relative to the parent directory. These folders are created by the scripts and are not supplied with the repository.
 
-Synthetic data are not independent clinical validation data. The unsmoothed CART synthesis samples observed values in terminal nodes, so synthetic data sharing should be reviewed according to the applicable data authorization as well.
+## Data access
 
-The supplied aggregate descriptive table contains the same rounded values as Supplementary Table S2. Lengths are expressed in mm, curves in original units; SD uses the sample standard deviation, skewness and Pearson kurtosis are standardized empirical third and fourth central moments. No individual-level data for the other twelve variables are included.
+Direct identifiers have been removed from the original measurements. Access and redistribution remain subject to the applicable data-sharing authorization.
