@@ -1,11 +1,42 @@
 # ANSUR II input data
 
-Place the original male ANSUR II CSV in this directory as `ANSUR_II_MALE_Public.csv`. Do not reorder or filter the observations.
+The original male ANSUR II dataset is automatically downloaded by
+`01_Sizing.R` from the OPEN Design Lab at Penn State University
+and saved in this directory.
 
-The file used in the original project contains 4,082 rows, excluding the header, and includes `subjectid`, `waistcircumference` and `crotchheight` (mm). The original file's MD5 checksum is:
+Alternatively, the dataset can be downloaded manually from:
 
-```
-97c30e4c9b67b57d2af186828b574f53
-```
+https://tools.openlab.psu.edu/publicData/ANSUR_II_MALE_Public.csv
 
-In R, the checksum can be checked using `tools::md5sum("data/ANSUR_II_MALE_Public.csv")`. Differences in CSV encoding or line endings may change the checksum even if the data values and row order are unchanged. See the application README for the data sources.
+## Input file
+
+- Filename: `ANSUR_II_MALE_Public.csv`
+- Format: CSV with column headers
+- Number of observations: 4,082
+- Population: Male ANSUR II participants
+
+## Required variables
+
+| Variable | Description | Unit |
+|---|---|---|
+| `subjectid` | Subject identifier | — |
+| `waistcircumference` | Waist circumference | mm |
+| `crotchheight` | Crotch height | mm |
+
+The remaining variables in the original dataset are not used.
+
+The original row order must be preserved to reproduce the
+training/test split reported in the manuscript.
+
+## File checksum
+
+MD5 checksum of the original CSV file:
+
+`97c30e4c9b67b57d2af186828b574f53`
+
+The checksum can be verified in R using:
+
+    tools::md5sum("data/ANSUR_II_MALE_Public.csv")
+
+Differences in encoding or line endings may change the checksum
+even when the data values and row order remain unchanged.
