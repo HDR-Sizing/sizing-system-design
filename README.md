@@ -60,9 +60,9 @@ The methodological framework is investigated through two simulation studies and 
 | Study | Description |
 |---|---|
 | [Simulation study 1](Simulation1_GenNormal/) | Multivariate p-generalized normal distributions |
-| Simulation study 2 | Mixture of multivariate Student's t distributions and nonparametric HDR estimation |
-| Anthropometric application | Sizing system design using the ANSUR II database |
-| Medical device application | Sizing system design for adaptable scaffolds for clival reconstruction |
+| [Simulation study 2](Simulation2_tMixturel/) | Mixture of multivariate Student's t distributions and nonparametric HDR estimation |
+| [Anthropometric application](Application1_ANSUN_II/) | Sizing system design using the ANSUR II database |
+| [Medical device application](Application2_Clivus/) | Sizing system design for adaptable scaffolds for clival reconstruction |
 
 ## Software and reproducibility
 
